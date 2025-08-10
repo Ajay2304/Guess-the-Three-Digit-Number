@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cows and Bulls Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .game-section {
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 200px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .history {
+            margin-top: 20px;
+        }
+        .history ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .history li {
+            margin: 5px 0;
+        }
+        .chances-left {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #FF5722;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Cows and Bulls Game 🐮🐂</h1>
+        <div class="game-section">
+            <h2>Play the Game</h2>
+            <form method="POST">
+                <input type="text" name="guess" placeholder="Enter your guess (3 digits)" required>
+                <button type="submit">Submit Guess</button>
+            </form>
+            <div class="result">{{ message }}</div>
+            <div class="chances-left">Chances left: {{ chances_left }}</div>
+        </div>
+        <div class="history">
+            <h2>Guess History</h2>
+            <ul>
+                {% for guess, cows, bulls in history %}
+                    <li>Guess: {{ guess }} | 🐮 Cows: {{ cows }}, 🐂 Bulls: {{ bulls }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="text-center">
+            <a href="{{ url_for('reset') }}" class="btn btn-danger">Reset Game</a>
+        </div>
+    </div>
+</body>
+</html>
